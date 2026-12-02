@@ -621,7 +621,7 @@ p, li, blockquote {
               <tr class="us"><td>Esta proposta (planejado)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             </table>
           </div>
-          <p class="cap">✓ cobre, ◐ cobre em parte, e a célula vazia marca o que faltou nos resumos e READMEs lidos. A busca é preliminar e será ampliada por uma revisão sistemática.</p>
+          <p class="cap">✓ cobre, ◐ cobre em parte, e a célula vazia marca o que faltou nos resumos e READMEs lidos. A busca é preliminar e será ampliada por uma revisão da literatura, cujo tipo (por exemplo, revisão sistemática ou Rapid Review) ainda será definido.</p>
 
           <details><summary>GRIDAI, o trabalho mais próximo</summary><div>Vários agentes com LLM geram e consertam regras do Suricata. Cada regra passa por checagem de formato e por replay de capturas de ataque para ver se dispara.<sup><a href="https://arxiv.org/abs/2510.13257" target="_blank" rel="noopener" title="Li et al. GRIDAI, Generating and Repairing Intrusion Detection Rules via Collaboration among Multiple LLM-based Agents. arXiv 2510.13257, 2025.">14</a></sup> O artigo não descreve regressão, teste diferencial, mutação nem a contribuição de cada checagem.</div></details>
           <details><summary>RulePilot, ICSE 2026</summary><div>Um agente com LLM gera regras de segurança para logs do Splunk e confere se cada regra ficou estrita ou frouxa demais.<sup><a href="https://doi.org/10.1145/3744916.3773249" target="_blank" rel="noopener" title="RulePilot, An LLM-Powered Agent for Security Rule Generation. ICSE, 2026.">15</a></sup> O foco é gerar regras, sem refatoração e sem comparar o papel de cada verificação.</div></details>
@@ -630,7 +630,7 @@ p, li, blockquote {
           <details><summary>RuleGenie, RuleProof e SigmaMutant</summary><div>O <a href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener">RuleGenie</a> usa recomendações de um LLM para enxugar conjuntos de regras de SIEM, com uma pessoa aplicando as mudanças.<sup><a href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener" title="RuleGenie, SIEM Detection Rule Set Optimization. arXiv 2505.06701, 2025.">18</a></sup> O RuleProof analisa regras Sigma em busca de lógica morta, regressões e duplicatas. O SigmaMutant faz análise de mutação em regras Sigma.<sup><a href="#r-tools" title="RuleProof e SigmaMutant, ferramentas de código aberto para regras Sigma (repositórios no GitHub).">19</a></sup> Nenhum dos três usa um agente para propor regras.</div></details>
 
           <div class="good"><b>Lacuna.</b> Os trabalhos publicados no ICSE, no WWW e no CIKM cobrem uma parte cada. Na busca preliminar, nenhum combina o agente a várias verificações e mede a contribuição de cada uma.</div>
-          <div class="warn"><b>Limitação.</b> O GRIDAI, trabalho mais próximo, é um preprint de 2025. A revisão sistemática começa por ele e busca versões publicadas e trabalhos que o citem.</div>
+          <div class="warn"><b>Limitação.</b> O GRIDAI, trabalho mais próximo, é um preprint de 2025. A revisão da literatura começa por ele e busca versões publicadas e trabalhos que o citem.</div>
         </div>
       </section>
 
