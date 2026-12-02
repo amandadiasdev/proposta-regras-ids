@@ -1,0 +1,986 @@
+<!doctype html>
+<!-- Proposta de pesquisa: verificação de regras de detecção de intrusão geradas e refatoradas por agentes de IA. Página única com figuras animadas. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verificação de regras de IDS geradas por agentes de IA</title>
+    <meta name="description" content="Proposta de pesquisa sobre a verificação de regras de detecção de intrusão geradas e refatoradas por agentes de IA." />
+    <style>
+      :root {
+        --ink: #1f2433;
+        --muted: #5f6675;
+        --paper: #fffdf7;
+        --line: #1f2433;
+        --coral: #ff6b57;
+        --coral-bg: #ffe3dd;
+        --sun: #ffc531;
+        --sun-bg: #fff3c7;
+        --teal: #15a39a;
+        --teal-bg: #d4f3ef;
+        --grape: #7b4fd6;
+        --grape-bg: #e9dffb;
+        --sky: #2f80ed;
+        --sky-bg: #dbe9ff;
+        --leaf: #2e9e4f;
+        --leaf-bg: #dcf5e3;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 80px; }
+      header {
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 24px;
+        background: #fff;
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px; }
+      .lead { margin: 0; color: var(--muted); font-size: 1.05rem; }
+      h2 { font-size: 1.55rem; margin: 0 0 6px; line-height: 1.2; }
+      h3 { font-size: 1.1rem; margin: 18px 0 6px; }
+      p { margin: 0 0 12px; }
+      .sec {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        margin: 44px 0 0;
+        overflow: hidden;
+      }
+      .sec .head { padding: 14px 20px; border-bottom: 2px solid var(--line); }
+      .sec .head .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; border: 2px solid var(--line); border-radius: 50%;
+        background: #fff; font-weight: 800; margin-right: 10px; vertical-align: middle;
+      }
+      .sec .head h2 { display: inline; vertical-align: middle; }
+      .sec .head p { margin: 8px 0 0; color: var(--muted); }
+      .sec .body { padding: 18px 20px 20px; }
+      .sec.sky { box-shadow: 8px 8px 0 var(--sky); } .sec.sky .head { background: var(--sky-bg); }
+      .sec.coral { box-shadow: 8px 8px 0 var(--coral); } .sec.coral .head { background: var(--coral-bg); }
+      .sec.grape { box-shadow: 8px 8px 0 var(--grape); } .sec.grape .head { background: var(--grape-bg); }
+      .sec.teal { box-shadow: 8px 8px 0 var(--teal); } .sec.teal .head { background: var(--teal-bg); }
+      .sec.sun { box-shadow: 8px 8px 0 var(--sun); } .sec.sun .head { background: var(--sun-bg); }
+      .sec.leaf { box-shadow: 8px 8px 0 var(--leaf); } .sec.leaf .head { background: var(--leaf-bg); }
+      svg.fig { width: 100%; height: auto; display: block; margin: 8px auto 4px; }
+      .cap { font-size: 0.88rem; color: var(--muted); text-align: center; margin: 0 0 14px; }
+      .big {
+        font-size: 1.3rem; font-weight: 800; line-height: 1.35;
+        border: 2px solid var(--line); border-left: 12px solid var(--sun);
+        background: var(--sun-bg); border-radius: 10px; padding: 14px 18px; margin: 18px 0 4px;
+      }
+      .note {
+        border: 2px solid var(--line); border-left: 10px solid var(--sky);
+        background: var(--sky-bg); border-radius: 8px; padding: 10px 14px; margin: 12px 0;
+      }
+      .warn {
+        border: 2px solid var(--line); border-left: 10px solid var(--coral);
+        background: var(--coral-bg); border-radius: 8px; padding: 10px 14px; margin: 12px 0;
+      }
+      .good {
+        border: 2px solid var(--line); border-left: 10px solid var(--leaf);
+        background: var(--leaf-bg); border-radius: 8px; padding: 10px 14px; margin: 12px 0;
+      }
+      code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+      .toggle { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
+      .toggle button {
+        font: inherit; font-size: 0.95rem; font-weight: 800; border: 2px solid var(--line);
+        border-radius: 8px; padding: 6px 14px; background: #fff; cursor: pointer;
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .toggle button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+      .toggle button[aria-pressed="true"] { background: var(--sun); }
+      .toggle button:disabled { opacity: 0.5; cursor: default; }
+      .caption-box {
+        min-height: 58px; border: 2px dashed var(--line); border-radius: 8px;
+        padding: 10px 14px; background: var(--paper); margin: 6px 0 4px; font-weight: 600;
+      }
+      /* regra anotada */
+      .rule {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 1.02rem; background: var(--ink); color: #fff; border-radius: 10px;
+        padding: 16px 18px; line-height: 2.2; white-space: normal;
+      }
+      .rule span { padding: 3px 4px; border-radius: 5px; }
+      .p1 { background: var(--coral); color: #fff; }
+      .p2 { background: var(--sky); color: #fff; }
+      .p3 { background: var(--teal); color: #fff; }
+      .p4 { background: var(--grape); color: #fff; }
+      .p5 { background: var(--sun); color: var(--ink); }
+      .p6 { background: #8a93a6; color: #fff; }
+      .legend { list-style: none; padding: 0; margin: 12px 0 0; }
+      .legend li { margin: 6px 0; }
+      .legend .sw { display: inline-block; vertical-align: middle; margin-right: 8px; width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 5px; }
+      /* cartões de fatos */
+      .fact { display: flex; gap: 16px; align-items: center; border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0; background: #fff; }
+      .fact svg { flex: none; width: 64px; height: 64px; }
+      .fact p { margin: 0; }
+      .src { font-size: 0.8rem; color: var(--muted); }
+      sup a { text-decoration: none; color: var(--sky); font-weight: 800; }
+      a[target="_blank"] { color: var(--sky); }
+      td a, details a { font-weight: 700; text-decoration-thickness: 2px; }
+      .refs a.ext { word-break: break-all; }
+      a.pill { cursor: pointer; }
+      a.pill:hover rect { stroke-width: 4; }
+      /* tabela */
+      table { border-collapse: collapse; width: 100%; margin: 10px 0; background: #fff; font-size: 0.93rem; }
+      th, td { border: 2px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: middle; }
+      th { background: var(--sun-bg); }
+      .scroll { overflow-x: auto; }
+      .matrix th { font-size: 0.78rem; text-align: center; line-height: 1.25; }
+      .matrix td { text-align: center; font-size: 1.15rem; }
+      .matrix td:first-child { text-align: left; font-size: 0.92rem; white-space: nowrap; }
+      .matrix tr.us td { background: var(--sun-bg); font-weight: 800; }
+      .yes { color: var(--leaf); font-weight: 900; }
+      .part { color: var(--sun); font-weight: 900; -webkit-text-stroke: 0.5px var(--ink); }
+      .badge { display: inline-block; font-size: 0.7rem; font-weight: 800; border: 2px solid var(--line); border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: middle; }
+      .badge.top { background: var(--sun); }
+      .badge.pre { background: #fff; color: var(--muted); }
+      .badge.tool { background: var(--teal-bg); }
+      details { border: 2px solid var(--line); border-radius: 8px; margin: 10px 0; background: #fff; }
+      summary { cursor: pointer; padding: 10px 14px; font-weight: 800; background: var(--sun-bg); list-style: none; border-radius: 6px; }
+      summary::before { content: "▸ "; }
+      details[open] summary::before { content: "▾ "; }
+      summary::-webkit-details-marker { display: none; }
+      details > div { padding: 10px 14px; }
+      .refs { font-size: 0.88rem; padding-left: 22px; }
+      .refs li { margin: 4px 0; }
+      nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      nav.toc a { font-size: 0.85rem; font-weight: 700; color: var(--ink); text-decoration: none; border: 2px solid var(--line); border-radius: 999px; padding: 2px 12px; background: #fff; }
+      nav.toc a:hover { background: var(--sun-bg); }
+      /* destaque nos diagramas */
+      .dim { opacity: 0.25; transition: opacity 0.3s; }
+      .lit { opacity: 1; transition: opacity 0.3s; }
+      .gate-status { transition: fill 0.3s; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim { display: none; }
+      }
+    </style>
+  <style>/* tipografia automatica (viuvas, orfas e forcas) */
+p, li, blockquote {
+  orphans: 2;
+  widows: 2;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+</style>
+</head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1f2433" />
+        </marker>
+        <marker id="seta-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#ff6b57" />
+        </marker>
+        <!-- robô (agente) -->
+        <symbol id="robo" viewBox="0 0 100 110">
+          <line x1="50" y1="4" x2="50" y2="20" stroke="#1f2433" stroke-width="4" />
+          <circle cx="50" cy="6" r="6" fill="#ffc531" stroke="#1f2433" stroke-width="3" />
+          <rect x="14" y="20" width="72" height="56" rx="14" fill="#e9dffb" stroke="#1f2433" stroke-width="4" />
+          <circle cx="36" cy="46" r="8" fill="#fff" stroke="#1f2433" stroke-width="3" />
+          <circle cx="64" cy="46" r="8" fill="#fff" stroke="#1f2433" stroke-width="3" />
+          <circle cx="37" cy="47" r="3.5" fill="#1f2433" />
+          <circle cx="65" cy="47" r="3.5" fill="#1f2433" />
+          <path d="M38 64 Q50 71 62 64" fill="none" stroke="#1f2433" stroke-width="3" stroke-linecap="round" />
+          <rect x="4" y="38" width="10" height="20" rx="4" fill="#7b4fd6" stroke="#1f2433" stroke-width="3" />
+          <rect x="86" y="38" width="10" height="20" rx="4" fill="#7b4fd6" stroke="#1f2433" stroke-width="3" />
+          <rect x="28" y="80" width="44" height="26" rx="8" fill="#e9dffb" stroke="#1f2433" stroke-width="4" />
+        </symbol>
+        <!-- sino de alerta -->
+        <symbol id="sino" viewBox="0 0 60 60">
+          <path d="M30 6 C18 6 14 16 14 26 L14 38 L8 46 L52 46 L46 38 L46 26 C46 16 42 6 30 6 z" fill="#ffc531" stroke="#1f2433" stroke-width="3.5" stroke-linejoin="round" />
+          <circle cx="30" cy="52" r="5" fill="#1f2433" />
+        </symbol>
+        <!-- envelope (evento) -->
+        <symbol id="env" viewBox="0 0 30 20">
+          <rect x="1.5" y="1.5" width="27" height="17" rx="3" stroke="#1f2433" stroke-width="2.5" />
+          <path d="M2 3 L15 12 L28 3" fill="none" stroke="#1f2433" stroke-width="2.5" />
+        </symbol>
+        <!-- livro de regras -->
+        <symbol id="livro" viewBox="0 0 60 50">
+          <path d="M30 8 C22 2 10 2 4 5 L4 46 C10 43 22 43 30 48 C38 43 50 43 56 46 L56 5 C50 2 38 2 30 8 z" fill="#fff" stroke="#1f2433" stroke-width="3" stroke-linejoin="round" />
+          <line x1="30" y1="8" x2="30" y2="48" stroke="#1f2433" stroke-width="3" />
+          <line x1="10" y1="15" x2="24" y2="15" stroke="#1f2433" stroke-width="2.5" />
+          <line x1="10" y1="23" x2="24" y2="23" stroke="#1f2433" stroke-width="2.5" />
+          <line x1="36" y1="15" x2="50" y2="15" stroke="#1f2433" stroke-width="2.5" />
+          <line x1="36" y1="23" x2="50" y2="23" stroke="#1f2433" stroke-width="2.5" />
+        </symbol>
+        <!-- inseto (ameaça) -->
+        <symbol id="bug" viewBox="0 0 60 60">
+          <ellipse cx="30" cy="34" rx="15" ry="19" fill="#ff6b57" stroke="#1f2433" stroke-width="3.5" />
+          <circle cx="30" cy="13" r="8" fill="#1f2433" />
+          <line x1="30" y1="18" x2="30" y2="52" stroke="#1f2433" stroke-width="3" />
+          <path d="M15 28 L4 22 M15 38 L3 40 M17 48 L8 56 M45 28 L56 22 M45 38 L57 40 M43 48 L52 56 M26 7 L22 1 M34 7 L38 1" stroke="#1f2433" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+        <!-- escudo com check -->
+        <symbol id="escudo" viewBox="0 0 60 70">
+          <path d="M30 4 L54 13 L54 34 C54 50 43 61 30 66 C17 61 6 50 6 34 L6 13 z" fill="#dcf5e3" stroke="#1f2433" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M18 35 L27 44 L43 26" fill="none" stroke="#2e9e4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <!-- dado -->
+        <symbol id="dado" viewBox="0 0 60 60">
+          <rect x="6" y="6" width="48" height="48" rx="10" fill="#fff" stroke="#1f2433" stroke-width="3.5" />
+          <circle cx="20" cy="20" r="5" fill="#1f2433" /><circle cx="40" cy="20" r="5" fill="#1f2433" />
+          <circle cx="30" cy="30" r="5" fill="#1f2433" />
+          <circle cx="20" cy="40" r="5" fill="#1f2433" /><circle cx="40" cy="40" r="5" fill="#1f2433" />
+        </symbol>
+        <!-- pessoa -->
+        <symbol id="pessoa" viewBox="0 0 60 70">
+          <circle cx="30" cy="18" r="13" fill="#fff3c7" stroke="#1f2433" stroke-width="3.5" />
+          <path d="M6 66 C6 46 16 36 30 36 C44 36 54 46 54 66 z" fill="#dbe9ff" stroke="#1f2433" stroke-width="3.5" stroke-linejoin="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="wrap">
+      <header>
+        <h1>Verificação de regras de detecção de intrusão geradas por agentes de IA</h1>
+        <p class="lead">Proposta de pesquisa em Engenharia de Software Aplicada. Um agente de IA propõe regras de detecção de intrusão, e técnicas de verificação de software decidem quais regras entram em uso. As figuras com botões podem ser executadas passo a passo.</p>
+        <nav class="toc" aria-label="Seções">
+          <a href="#resumo">Visão geral</a>
+          <a href="#ids">IDS baseado em regras</a>
+          <a href="#dificil">Problema</a>
+          <a href="#agente">Agentes de IA</a>
+          <a href="#proposta">Arquitetura</a>
+          <a href="#testes">Verificações</a>
+          <a href="#vizinhos">Trabalhos relacionados</a>
+          <a href="#avaliacao">Avaliação</a>
+          <a href="#caminho">Etapas</a>
+          <a href="#perguntas">Decisões de desenho</a>
+          <a href="#refs">Referências</a>
+        </nav>
+      </header>
+
+      <!-- 0. Visão geral -->
+      <section class="sec sun" id="resumo">
+        <div class="head"><span class="num">0</span><h2>Visão geral</h2></div>
+        <div class="body">
+          <svg class="fig" viewBox="0 0 800 230" role="img" aria-label="Quadrinho em quatro quadros. Ameaças novas surgem, as regras envelhecem, o agente de IA ajuda mas pode errar, e testes decidem o que entra.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <g>
+                <rect x="6" y="6" width="182" height="170" rx="12" fill="#ffe3dd" stroke="#1f2433" stroke-width="3" />
+                <use href="#bug" x="30" y="40" width="50" height="50" />
+                <use href="#bug" x="90" y="24" width="40" height="40" />
+                <use href="#bug" x="120" y="74" width="46" height="46" />
+                <text x="97" y="150" font-weight="800" font-size="16">Ameaças novas</text>
+                <text x="97" y="168" font-size="14">surgem o tempo todo</text>
+              </g>
+              <g>
+                <rect x="210" y="6" width="182" height="170" rx="12" fill="#dbe9ff" stroke="#1f2433" stroke-width="3" />
+                <use href="#livro" x="256" y="34" width="90" height="75" />
+                <text x="350" y="50" font-size="26">🕸</text>
+                <text x="301" y="150" font-weight="800" font-size="16">As regras envelhecem</text>
+                <text x="301" y="168" font-size="14">e atualizar é manual</text>
+              </g>
+              <g>
+                <rect x="414" y="6" width="182" height="170" rx="12" fill="#e9dffb" stroke="#1f2433" stroke-width="3" />
+                <use href="#robo" x="460" y="22" width="80" height="88" />
+                <text x="560" y="58" font-size="30" font-weight="900" fill="#ff6b57">?!</text>
+                <text x="505" y="150" font-weight="800" font-size="16">Um agente de IA ajuda</text>
+                <text x="505" y="168" font-size="14">mas pode errar</text>
+              </g>
+              <g>
+                <rect x="618" y="6" width="176" height="170" rx="12" fill="#dcf5e3" stroke="#1f2433" stroke-width="3" />
+                <use href="#escudo" x="676" y="26" width="64" height="76" />
+                <text x="706" y="150" font-weight="800" font-size="16">Testes decidem</text>
+                <text x="706" y="168" font-size="14">o que entra em uso</text>
+              </g>
+              <g stroke="#1f2433" stroke-width="3" marker-end="url(#seta)">
+                <line x1="190" y1="91" x2="206" y2="91" />
+                <line x1="394" y1="91" x2="410" y2="91" />
+                <line x1="598" y1="91" x2="614" y2="91" />
+              </g>
+            </g>
+          </svg>
+          <div class="big">Um agente de IA escreve e ajusta regras de detecção de intrusão. Cada regra só entra em uso depois de passar por verificações automáticas e determinísticas. A pesquisa mede quanto cada verificação melhora a qualidade das regras.</div>
+        </div>
+      </section>
+
+      <!-- 1. IDS -->
+      <section class="sec sky" id="ids">
+        <div class="head"><span class="num">1</span><h2>IDS baseado em regras</h2>
+          <p>Um sistema de detecção de intrusão (IDS) olha cada evento e toca um alarme quando reconhece um padrão de ataque.</p></div>
+        <div class="body">
+          <svg class="fig" id="ids-svg" viewBox="0 0 800 330" role="img" aria-label="Eventos entram no IDS, que os compara com o livro de regras. Eventos normais seguem. Um evento de ataque desvia para o alerta do analista.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433">
+              <g id="ids-trilho" fill="none" stroke="#1f2433" stroke-width="3" stroke-dasharray="7 6">
+                <line x1="150" y1="150" x2="310" y2="150" />
+                <line x1="490" y1="150" x2="650" y2="150" marker-end="url(#seta)" />
+                <path d="M400 212 L400 280 L560 280" marker-end="url(#seta)" />
+              </g>
+              <!-- pacotes animados (desenhados antes do IDS para passar por trás dele) -->
+              <g class="anim">
+                <use href="#env" width="30" height="20" x="-15" y="-10" fill="#dcf5e3">
+                  <animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M140,150 L700,150" />
+                </use>
+                <use href="#env" width="30" height="20" x="-15" y="-10" fill="#dcf5e3">
+                  <animateMotion dur="6s" repeatCount="indefinite" begin="-4s" path="M140,150 L700,150" />
+                </use>
+                <use href="#env" width="30" height="20" x="-15" y="-10" fill="#dcf5e3">
+                  <animateMotion dur="6s" repeatCount="indefinite" begin="-2s" path="M140,150 L700,150" />
+                </use>
+                <use href="#env" width="30" height="20" x="-15" y="-10" fill="#ff6b57">
+                  <animateMotion dur="6s" repeatCount="indefinite" begin="-5s" path="M140,150 L400,150 L400,280 L590,280" />
+                </use>
+              </g>
+              <g id="ids-fonte">
+                <rect x="20" y="105" width="130" height="90" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+                <use href="#env" x="40" y="118" width="30" height="20" fill="#dcf5e3" />
+                <use href="#env" x="80" y="118" width="30" height="20" fill="#ff6b57" />
+                <text x="85" y="166" text-anchor="middle" font-weight="800" font-size="15">Tráfego</text>
+                <text x="85" y="184" text-anchor="middle" font-weight="800" font-size="15">ou logs</text>
+              </g>
+              <g id="ids-caixa">
+                <rect x="310" y="88" width="180" height="124" rx="14" fill="#dbe9ff" stroke="#1f2433" stroke-width="4" />
+                <text x="400" y="116" text-anchor="middle" font-weight="900" font-size="20">IDS</text>
+                <use href="#livro" x="370" y="124" width="60" height="50" />
+                <text x="400" y="198" text-anchor="middle" font-size="14">compara com as regras</text>
+              </g>
+              <g id="ids-normal">
+                <rect x="650" y="112" width="140" height="76" rx="12" fill="#dcf5e3" stroke="#1f2433" stroke-width="3" />
+                <text x="720" y="145" text-anchor="middle" font-weight="800" font-size="15">Evento normal</text>
+                <text x="720" y="166" text-anchor="middle" font-size="14">segue o caminho</text>
+              </g>
+              <g id="ids-alerta">
+                <rect x="560" y="246" width="230" height="70" rx="12" fill="#ffe3dd" stroke="#1f2433" stroke-width="3" />
+                <g transform="translate(578 254)">
+                  <use href="#sino" width="52" height="52">
+                    <animateTransform class="anim" attributeName="transform" type="rotate" values="0 26 8;0 26 8;14 26 8;-14 26 8;10 26 8;0 26 8;0 26 8" keyTimes="0;0.01;0.04;0.07;0.1;0.13;1" dur="6s" begin="7s" repeatCount="indefinite" />
+                  </use>
+                </g>
+                <text x="705" y="276" text-anchor="middle" font-weight="800" font-size="15">Alerta para</text>
+                <text x="705" y="296" text-anchor="middle" font-weight="800" font-size="15">o analista</text>
+              </g>
+              <text x="412" y="250" font-size="14" font-weight="700" fill="#ff6b57">combinou com</text>
+              <text x="412" y="267" font-size="14" font-weight="700" fill="#ff6b57">uma regra</text>
+              <text x="560" y="140" font-size="14" font-weight="700" fill="#2e9e4f" text-anchor="middle">nenhuma regra</text>
+            </g>
+          </svg>
+          <div class="toggle" id="ids-ctrl">
+            <button type="button" data-step="-1">▶ Ver passo a passo</button>
+            <button type="button" data-step="next" disabled>Próximo passo</button>
+            <button type="button" data-step="reset" disabled>Ver tudo</button>
+          </div>
+          <div class="caption-box" id="ids-cap">Os envelopes verdes são eventos normais e o vermelho é um ataque. Clique em “Ver passo a passo” para acompanhar um de cada vez.</div>
+
+          <h3>Como é uma regra por dentro</h3>
+          <p>Cada regra diz ao IDS o que procurar e o que fazer quando encontrar. O exemplo abaixo é ilustrativo e segue o estilo do Suricata.</p>
+          <div class="rule"><code><span class="p1">alert</span> <span class="p2">http</span> <span class="p3">$EXTERNAL_NET any -&gt; $HOME_NET 80</span> (<span class="p4">msg:"Possível SQL injection"</span>; <span class="p5">content:"' OR 1=1"</span>; <span class="p6">sid:1000001</span>;)</code></div>
+          <ul class="legend">
+            <li><span class="sw p1"></span><b>alert</b>, o que fazer quando a regra combinar</li>
+            <li><span class="sw p2"></span><b>http</b>, o protocolo observado</li>
+            <li><span class="sw p3"></span><b>origem e destino</b>, de qual rede e porta para qual (aqui, de fora para a porta 80 da rede interna)</li>
+            <li><span class="sw p4"></span><b>msg</b>, a mensagem que o analista vai ler</li>
+            <li><span class="sw p5"></span><b>content</b>, o trecho que denuncia o ataque</li>
+            <li><span class="sw p6"></span><b>sid</b>, o número que identifica a regra</li>
+          </ul>
+          <div class="note">Regras são populares porque o analista consegue ler, testar e explicar cada alerta. Detectores de aprendizado de máquina existem há décadas, mas ainda são pouco adotados em produção.<sup><a href="https://doi.org/10.1109/SP.2010.25" target="_blank" rel="noopener" title="Sommer e Paxson. Outside the Closed World, On Using Machine Learning for Network Intrusion Detection. IEEE Symposium on Security and Privacy, 2010.">1</a></sup></div>
+        </div>
+      </section>
+
+      <!-- 2. Por que é difícil -->
+      <section class="sec coral" id="dificil">
+        <div class="head"><span class="num">2</span><h2>Manutenção de regras</h2>
+          <p>O IDS só protege enquanto as regras acompanham as ameaças. A literatura registra quatro dificuldades na manutenção dessas regras.</p></div>
+        <div class="body">
+          <div class="fact">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#livro" x="2" y="6" width="44" height="38" /><use href="#livro" x="18" y="22" width="44" height="38" /></svg>
+            <p><b>Conjuntos de regras divergem.</b> As regras do Snort e do Suricata diferem em cobertura e em frequência de atualização.<sup><a href="https://doi.org/10.1007/s10664-021-10046-w" target="_blank" rel="noopener" title="Asad et al. Dynamical Analysis of Diversity in Rule-Based Open Source Network Intrusion Detection Systems. Empirical Software Engineering, 2022.">2</a></sup></p>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6" fill="#fff" stroke="#1f2433" stroke-width="3" /><g stroke="#ff6b57" stroke-width="4" stroke-linecap="round"><line x1="16" y1="18" x2="48" y2="18" /><line x1="16" y1="28" x2="48" y2="28" /><line x1="16" y1="38" x2="48" y2="38" /><line x1="16" y1="48" x2="40" y2="48" /></g></svg>
+            <p><b>Exceções se acumulam.</b> Repositórios públicos de regras Sigma acumulam exclusões contra alarmes falsos, e elas raramente são removidas.<sup><a href="https://arxiv.org/abs/2608.31062" target="_blank" rel="noopener" title="The Exclusion Ratchet, False-Positive Suppression Accumulates and Persists in Detection Rule Repositories. arXiv 2608.31062, 2026.">3</a></sup></p>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pessoa" x="4" y="2" width="44" height="52" /><path d="M40 40 L58 22 L62 26 L44 44 L38 46 z" fill="#ffc531" stroke="#1f2433" stroke-width="3" stroke-linejoin="round" /></svg>
+            <p><b>O trabalho é artesanal.</b> Engenheiros de detecção descrevem a escrita de regras como um processo manual que depende da experiência de cada um.<sup><a href="https://doi.org/10.1145/3846375.3849098" target="_blank" rel="noopener" title="“How It&#x27;s Made, Uncovering Detection Engineering Processes for Network Intrusion Detection Rules”. Workshop on Traffic Measurements for Cybersecurity, 2026.">4</a></sup></p>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sino" x="2" y="10" width="30" height="30" /><use href="#sino" x="30" y="2" width="30" height="30" /><use href="#sino" x="18" y="30" width="30" height="30" /></svg>
+            <p><b>Alarmes falsos predominam.</b> Analistas de centros de operações de segurança relatam que a maior parte dos alarmes que triam é falsa, e o título do estudo fala em 99%.<sup><a href="https://www.usenix.org/conference/usenixsecurity22/presentation/alahmadi" target="_blank" rel="noopener" title="Alahmadi et al. 99% False Positives, A Qualitative Study of SOC Analysts&#x27; Perspectives on Security Alarms. USENIX Security, 2022.">5</a></sup></p>
+          </div>
+          <svg class="fig" viewBox="0 0 800 120" role="img" aria-label="Ilustração com cem sinos, dos quais noventa e nove são cinza e representam alarmes falsos, e um é vermelho e representa um ataque real.">
+            <g id="grade-sinos"></g>
+          </svg>
+          <p class="cap">Ilustração inspirada no título do estudo “99% False Positives”. Cada sino é um alarme, e só o vermelho é ataque de verdade.</p>
+        </div>
+      </section>
+
+      <!-- 3. O agente -->
+      <section class="sec grape" id="agente">
+        <div class="head"><span class="num">3</span><h2>Agentes de IA na escrita de regras</h2>
+          <p>Um agente de IA é um programa que planeja e age com ferramentas para cumprir um objetivo.<sup><a href="https://doi.org/10.1007/s11704-024-40231-1" target="_blank" rel="noopener" title="Wang et al. A Survey on Large Language Model Based Autonomous Agents. Frontiers of Computer Science, 2024.">6</a></sup> Ele pode ler um alerta de vulnerabilidade, olhar o ataque e as regras que já existem, e então propor uma regra.</p></div>
+        <div class="body">
+          <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="O agente lê três fontes, um alerta de vulnerabilidade, amostras do ataque e regras existentes, e escreve uma regra nova.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <g>
+                <rect x="10" y="14" width="200" height="52" rx="10" fill="#fff3c7" stroke="#1f2433" stroke-width="3" />
+                <text x="110" y="46" font-weight="800" font-size="15">Alerta de vulnerabilidade</text>
+                <rect x="10" y="84" width="200" height="52" rx="10" fill="#ffe3dd" stroke="#1f2433" stroke-width="3" />
+                <text x="110" y="116" font-weight="800" font-size="15">Amostras do ataque</text>
+                <rect x="10" y="154" width="200" height="52" rx="10" fill="#dbe9ff" stroke="#1f2433" stroke-width="3" />
+                <text x="110" y="186" font-weight="800" font-size="15">Regras parecidas</text>
+              </g>
+              <g stroke="#1f2433" stroke-width="3" fill="none" marker-end="url(#seta)">
+                <path d="M212 40 C270 40 280 100 318 105" />
+                <path d="M212 110 L318 110" />
+                <path d="M212 180 C270 180 280 120 318 115" />
+              </g>
+              <use href="#robo" x="330" y="40" width="130" height="143" />
+              <text x="395" y="210" font-weight="800" font-size="15">Agente</text>
+              <line x1="470" y1="110" x2="560" y2="110" stroke="#1f2433" stroke-width="3" marker-end="url(#seta)" />
+              <g>
+                <rect x="566" y="62" width="224" height="96" rx="10" fill="#1f2433" />
+                <text x="678" y="92" fill="#fff" font-size="14" font-family="ui-monospace, Menlo, monospace">alert http $EXTERNAL_NET</text>
+                <text x="678" y="114" fill="#fff" font-size="14" font-family="ui-monospace, Menlo, monospace">-&gt; $HOME_NET 80 (...)</text>
+                <text x="678" y="140" fill="#ffc531" font-size="14" font-weight="800">regra proposta</text>
+              </g>
+            </g>
+          </svg>
+          <p>A proposta é independente de modelo. O agente pode usar um modelo grande de linguagem ou um modelo menor treinado para a tarefa. A pergunta de pesquisa trata da verificação, que continua válida com modelos futuros.</p>
+
+          <h3>Modos de falha</h3>
+          <svg class="fig" viewBox="0 0 800 230" role="img" aria-label="Três exemplos de falha. Um ataque passa sem alarme, um evento normal toca o alarme, e o mesmo pedido gera regras diferentes.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <rect x="6" y="6" width="250" height="210" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <use href="#env" x="40" y="70" width="48" height="32" fill="#ff6b57" />
+              <line x1="94" y1="86" x2="150" y2="86" stroke="#1f2433" stroke-width="3" marker-end="url(#seta)" />
+              <use href="#sino" x="160" y="58" width="56" height="56" opacity="0.25" />
+              <line x1="160" y1="58" x2="216" y2="114" stroke="#ff6b57" stroke-width="5" />
+              <text x="131" y="160" font-weight="800" font-size="15">Detecção quebrada</text>
+              <text x="131" y="182" font-size="14">um ataque que antes era</text>
+              <text x="131" y="200" font-size="14">pego passa em silêncio</text>
+
+              <rect x="275" y="6" width="250" height="210" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <use href="#env" x="306" y="70" width="48" height="32" fill="#dcf5e3" />
+              <line x1="360" y1="86" x2="416" y2="86" stroke="#1f2433" stroke-width="3" marker-end="url(#seta)" />
+              <use href="#sino" x="426" y="58" width="56" height="56" />
+              <text x="400" y="160" font-weight="800" font-size="15">Alarme falso</text>
+              <text x="400" y="182" font-size="14">um evento normal</text>
+              <text x="400" y="200" font-size="14">toca o alarme</text>
+
+              <rect x="544" y="6" width="250" height="210" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <use href="#dado" x="580" y="52" width="60" height="60" />
+              <use href="#dado" x="660" y="68" width="48" height="48" />
+              <text x="669" y="160" font-weight="800" font-size="15">Resposta que muda</text>
+              <text x="669" y="182" font-size="14">o mesmo pedido gera</text>
+              <text x="669" y="200" font-size="14">regras diferentes<tspan font-size="11" baseline-shift="super" fill="#2f80ed">7</tspan></text>
+            </g>
+          </svg>
+          <p class="cap">Três exemplos. Uma regra errada pode falhar de outras formas.</p>
+        </div>
+      </section>
+
+      <!-- 4. Proposta -->
+      <section class="sec teal" id="proposta">
+        <div class="head"><span class="num">4</span><h2>Arquitetura proposta</h2>
+          <p>Cada regra proposta passa por portões de verificação, do mais barato para o mais caro. Se falhar em um portão, ela volta ao agente com o motivo.</p></div>
+        <div class="body">
+          <svg class="fig" id="pipe-svg" viewBox="0 20 800 290" role="img" aria-label="Simulador. A regra sai do agente e atravessa quatro portões, sintaxe, regra repetida, eventos de teste e mesmos alertas. Se passar em todos, é aceita. Se falhar, volta ao agente.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <path id="pipe-volta" d="M0 0" fill="none" stroke="#ff6b57" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#seta-coral)" opacity="0" />
+              <text id="pipe-volta-txt" x="0" y="0" font-size="14" font-weight="800" fill="#ff6b57" opacity="0">volta com o motivo</text>
+              <line x1="140" y1="200" x2="680" y2="200" stroke="#1f2433" stroke-width="3" stroke-dasharray="7 6" />
+              <use href="#robo" x="22" y="130" width="100" height="110" />
+              <text x="72" y="262" font-weight="800" font-size="15">Agente</text>
+              <g id="gates"></g>
+              <g>
+                <rect x="684" y="150" width="108" height="100" rx="12" fill="#dcf5e3" stroke="#1f2433" stroke-width="3" />
+                <use href="#escudo" x="716" y="158" width="44" height="52" />
+                <text x="738" y="228" font-weight="800" font-size="14">Regra</text>
+                <text x="738" y="244" font-weight="800" font-size="14">aceita</text>
+              </g>
+              <g id="card" transform="translate(130 186)">
+                <rect x="0" y="0" width="48" height="30" rx="6" fill="#fff3c7" stroke="#1f2433" stroke-width="3" id="card-bg" />
+                <text x="24" y="20" font-size="13" font-weight="800">regra</text>
+              </g>
+            </g>
+          </svg>
+          <div class="toggle" id="pipe-ctrl">
+            <button type="button" data-sc="ok">✅ Regra correta</button>
+            <button type="button" data-sc="sintaxe">Erro de sintaxe</button>
+            <button type="button" data-sc="repetida">Regra repetida</button>
+            <button type="button" data-sc="falso">Alarme falso</button>
+            <button type="button" data-sc="refat">Refatoração muda alertas</button>
+          </div>
+          <div class="caption-box" id="pipe-cap">Escolha um cenário para ver a regra atravessar os portões.</div>
+
+          <h3>Componentes do artefato</h3>
+          <div class="fact"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#robo" x="4" y="2" width="56" height="60" /></svg><p><b>O agente</b> recebe um pedido de manutenção, como cobrir uma ameaça nova ou juntar regras repetidas, e propõe uma regra nova ou refatorada.</p></div>
+          <div class="fact"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#d4f3ef" stroke="#1f2433" stroke-width="3"><rect x="6" y="14" width="10" height="44" /><rect x="27" y="14" width="10" height="44" /><rect x="48" y="14" width="10" height="44" /></g><line x1="2" y1="12" x2="62" y2="12" stroke="#1f2433" stroke-width="4" /></svg><p><b>Os portões</b> são verificações determinísticas, que sempre dão a mesma resposta para a mesma regra.</p></div>
+          <div class="fact"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M50 40 A20 20 0 1 1 46 18" fill="none" stroke="#ff6b57" stroke-width="5" stroke-linecap="round" marker-end="url(#seta-coral)" /></svg><p><b>O ciclo de retorno</b> devolve ao agente o portão que falhou e o evento que mostrou o erro, e ele pode tentar de novo um número limitado de vezes.</p></div>
+          <div class="good">Um erro do modelo resulta em proposta rejeitada antes de qualquer implantação.</div>
+        </div>
+      </section>
+
+      <!-- 5. Testes -->
+      <section class="sec sky" id="testes">
+        <div class="head"><span class="num">5</span><h2>Origem das verificações</h2>
+          <p>Cada portão aplica a regras de detecção uma técnica consolidada da engenharia de software.</p></div>
+        <div class="body">
+          <svg class="fig" viewBox="0 0 800 350" role="img" aria-label="Cada operação do agente ligada à técnica de software que a verifica.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" font-size="15">
+              <g id="mapa-tecnicas"></g>
+            </g>
+          </svg>
+
+          <h3>Exemplo de refatoração verificada</h3>
+          <p>Refatorar é mudar a forma sem mudar o comportamento.<sup><a href="https://doi.org/10.1109/TSE.2004.1265817" target="_blank" rel="noopener" title="Mens e Tourwé. A Survey of Software Refactoring. IEEE TSE, 2004.">8</a></sup> Aqui, duas regras quase iguais viram uma só. O teste diferencial reproduz os mesmos eventos nas duas versões e compara os alertas.<sup><a href="#r-mckeeman" title="McKeeman. Differential Testing for Software. Digital Technical Journal, 1998.">10</a></sup></p>
+          <svg class="fig" viewBox="0 0 800 380" role="img" aria-label="Duas regras para as portas 80 e 8080 viram uma regra com as duas portas. Uma tabela de cinco eventos mostra que os alertas antes e depois são iguais.">
+            <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#fff">
+              <rect x="10" y="10" width="330" height="40" rx="8" fill="#1f2433" />
+              <text x="22" y="35">alert http ... -&gt; any 80 (...)</text>
+              <rect x="10" y="60" width="330" height="40" rx="8" fill="#1f2433" />
+              <text x="22" y="85">alert http ... -&gt; any 8080 (...)</text>
+              <rect x="440" y="35" width="350" height="40" rx="8" fill="#1f2433" />
+              <text x="452" y="60">alert http ... -&gt; any [80,8080] (...)</text>
+            </g>
+            <g font-family="system-ui, sans-serif" fill="#1f2433">
+              <path d="M344 30 C390 30 390 55 436 55 M344 80 C390 80 390 55 436 55" fill="none" stroke="#1f2433" stroke-width="3" marker-end="url(#seta)" />
+              <text x="175" y="125" text-anchor="middle" font-weight="800" font-size="14">Antes, duas regras</text>
+              <text x="615" y="100" text-anchor="middle" font-weight="800" font-size="14">Depois, uma regra só</text>
+              <g id="tabela-diff" font-size="14"></g>
+            </g>
+          </svg>
+          <p class="cap">Regras e eventos ilustrativos. Se algum alerta sumir ou aparecer, a refatoração volta ao agente com o evento que mostrou a diferença.</p>
+
+          <h3>Avaliação da bateria de testes</h3>
+          <p>A análise de mutação altera a regra de propósito e verifica se os eventos de teste detectam a alteração.<sup><a href="https://doi.org/10.1109/TSE.2010.62" target="_blank" rel="noopener" title="Jia e Harman. An Analysis and Survey of the Development of Mutation Testing. IEEE TSE, 2011.">12</a></sup> Ela fica fora dos portões e mede a força da bateria de testes.</p>
+          <svg class="fig" viewBox="0 0 800 170" role="img" aria-label="A regra original procura um texto. O mutante procura um texto trocado. Se os testes notam a diferença, o mutante morre e os testes são bons.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <rect x="10" y="30" width="220" height="70" rx="10" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <text x="120" y="58" font-weight="800" font-size="14">Regra original</text>
+              <text x="120" y="82" font-family="ui-monospace, Menlo, monospace" font-size="13">content:"' OR 1=1"</text>
+              <line x1="232" y1="65" x2="290" y2="65" stroke="#1f2433" stroke-width="3" marker-end="url(#seta)" />
+              <rect x="296" y="30" width="220" height="70" rx="10" fill="#ffe3dd" stroke="#1f2433" stroke-width="3" />
+              <text x="406" y="58" font-weight="800" font-size="14">Mutante</text>
+              <text x="406" y="82" font-family="ui-monospace, Menlo, monospace" font-size="13">content:"' OR 1=2"</text>
+              <line x1="518" y1="65" x2="576" y2="65" stroke="#1f2433" stroke-width="3" marker-end="url(#seta)" />
+              <rect x="582" y="16" width="208" height="46" rx="10" fill="#dcf5e3" stroke="#1f2433" stroke-width="3" />
+              <text x="686" y="45" font-weight="800" font-size="14">Testes detectaram</text>
+              <rect x="582" y="72" width="208" height="46" rx="10" fill="#fff3c7" stroke="#1f2433" stroke-width="3" />
+              <text x="686" y="101" font-weight="800" font-size="14">Não detectado, falta teste</text>
+              <text x="400" y="150" font-size="14" fill="#5f6675">Mutação ilustrativa. Ferramentas reais geram mutantes automaticamente, com trocas de outros tipos.</text>
+            </g>
+          </svg>
+          <div class="warn">Testes determinísticos só cobrem os casos que estão na bateria. Provas formais cobrem todas as entradas, mas até agora alcançaram só uma pequena parte da lógica de detecção.<sup><a href="https://doi.org/10.4204/EPTCS.427.5" target="_blank" rel="noopener" title="Bridging Threat Models and Detections, Formal Verification via CADP. EPTCS 427, 2025.">13</a></sup> A análise de mutação estima essa lacuna de cobertura.</div>
+        </div>
+      </section>
+
+      <!-- 6. Vizinhos -->
+      <section class="sec grape" id="vizinhos">
+        <div class="head"><span class="num">6</span><h2>Trabalhos relacionados</h2>
+          <p>Sete trabalhos recentes, três deles em conferências de primeira linha, cobrem partes da proposta. Falta combinar essas partes e medir a contribuição de cada verificação.</p></div>
+        <div class="body">
+          <svg class="fig" viewBox="0 0 800 470" role="img" aria-label="Alvo com esta proposta no centro. No anel mais próximo, GRIDAI, Yamamoto e Katsurai, e ARuleCon. No anel do meio, RulePilot e RuleGenie. No anel de fora, SigmaMutant e RuleProof.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <circle cx="400" cy="235" r="225" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <circle cx="400" cy="235" r="165" fill="#e9dffb" stroke="#1f2433" stroke-width="3" stroke-dasharray="8 6" />
+              <circle cx="400" cy="235" r="100" fill="#fff3c7" stroke="#1f2433" stroke-width="3" stroke-dasharray="8 6" />
+              <circle cx="400" cy="235" r="46" fill="#ffc531" stroke="#1f2433" stroke-width="4" />
+              <text x="400" y="231" font-weight="900" font-size="15">Esta</text>
+              <text x="400" y="249" font-weight="900" font-size="14">proposta</text>
+              <g font-size="13" font-weight="800">
+                <a class="pill" href="https://arxiv.org/abs/2510.13257" target="_blank" rel="noopener"><g><rect x="296" y="180" width="90" height="28" rx="14" fill="#fff" stroke="#1f2433" stroke-width="2.5" /><text x="341" y="199">GRIDAI</text></g></a>
+                <a class="pill" href="https://doi.org/10.1145/3799682.3840077" target="_blank" rel="noopener"><g><rect x="436" y="166" width="110" height="28" rx="14" fill="#ffc531" stroke="#1f2433" stroke-width="2.5" /><text x="491" y="185">Yamamoto ★</text></g></a>
+                <a class="pill" href="https://doi.org/10.1145/3774904.3792458" target="_blank" rel="noopener"><g><rect x="360" y="290" width="104" height="28" rx="14" fill="#ffc531" stroke="#1f2433" stroke-width="2.5" /><text x="412" y="309">ARuleCon ★</text></g></a>
+                <a class="pill" href="https://doi.org/10.1145/3744916.3773249" target="_blank" rel="noopener"><g><rect x="180" y="226" width="104" height="28" rx="14" fill="#ffc531" stroke="#1f2433" stroke-width="2.5" /><text x="232" y="245">RulePilot ★</text></g></a>
+                <a class="pill" href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener"><g><rect x="530" y="270" width="100" height="28" rx="14" fill="#fff" stroke="#1f2433" stroke-width="2.5" /><text x="580" y="289">RuleGenie</text></g></a>
+                <a class="pill" href="https://github.com/sneerx/sigmamutant" target="_blank" rel="noopener"><g><rect x="140" y="370" width="116" height="28" rx="14" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.5" /><text x="198" y="389">SigmaMutant</text></g></a>
+                <a class="pill" href="https://github.com/DKtech-dev/RuleProof" target="_blank" rel="noopener"><g><rect x="560" y="90" width="100" height="28" rx="14" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.5" /><text x="610" y="109">RuleProof</text></g></a>
+              </g>
+              <g font-size="12" fill="#5f6675" font-weight="700">
+                <text x="400" y="166">perto</text>
+                <text x="400" y="104">médio</text>
+                <text x="400" y="50">longe</text>
+              </g>
+            </g>
+          </svg>
+          <p class="cap">O anel de perto reúne agentes que geram e testam regras, o do meio reúne trabalhos que só geram ou otimizam, e o de longe reúne ferramentas sem agente. ★ publicado em conferência de primeira linha. Amarelo é artigo revisado, branco é preprint no arXiv e verde-água é ferramenta de código aberto. A distância ao centro foi estimada a partir dos resumos.</p>
+
+          <h3>O que cada um cobre</h3>
+          <div class="scroll">
+            <table class="matrix">
+              <tr>
+                <th>Trabalho</th><th>Usa agente ou LLM</th><th>Gera ou repara regra</th><th>Refatora ou converte</th><th>Testa com eventos</th><th>Análise ou prova</th><th>Mutação</th><th>Mede cada verificação</th>
+              </tr>
+              <tr><td><a href="https://arxiv.org/abs/2510.13257" target="_blank" rel="noopener">GRIDAI</a> <span class="badge pre">arXiv 2025</span></td><td class="yes">✓</td><td class="yes">✓</td><td></td><td class="yes">✓</td><td></td><td></td><td></td></tr>
+              <tr><td><a href="https://doi.org/10.1145/3744916.3773249" target="_blank" rel="noopener">RulePilot</a> <span class="badge top">ICSE 2026</span></td><td class="yes">✓</td><td class="yes">✓</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><a href="https://doi.org/10.1145/3774904.3792458" target="_blank" rel="noopener">ARuleCon</a> <span class="badge top">WWW 2026</span></td><td class="yes">✓</td><td></td><td class="yes">✓</td><td class="yes">✓</td><td></td><td></td><td></td></tr>
+              <tr><td><a href="https://doi.org/10.1145/3799682.3840077" target="_blank" rel="noopener">Yamamoto e Katsurai</a> <span class="badge top">CIKM 2026</span></td><td class="part">◐</td><td class="yes">✓</td><td></td><td class="yes">✓</td><td class="yes">✓</td><td></td><td></td></tr>
+              <tr><td><a href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener">RuleGenie</a> <span class="badge pre">arXiv 2025</span></td><td class="part">◐</td><td></td><td class="part">◐</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><a href="https://github.com/DKtech-dev/RuleProof" target="_blank" rel="noopener">RuleProof</a> <span class="badge tool">ferramenta</span></td><td></td><td></td><td></td><td></td><td class="yes">✓</td><td></td><td></td></tr>
+              <tr><td><a href="https://github.com/sneerx/sigmamutant" target="_blank" rel="noopener">SigmaMutant</a> <span class="badge tool">ferramenta</span></td><td></td><td></td><td></td><td></td><td></td><td class="yes">✓</td><td></td></tr>
+              <tr class="us"><td>Esta proposta (planejado)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            </table>
+          </div>
+          <p class="cap">✓ cobre, ◐ cobre em parte, e a célula vazia marca o que faltou nos resumos e READMEs lidos. A busca é preliminar e será ampliada por uma revisão sistemática.</p>
+
+          <details><summary>GRIDAI, o trabalho mais próximo</summary><div>Vários agentes com LLM geram e consertam regras do Suricata. Cada regra passa por checagem de formato e por replay de capturas de ataque para ver se dispara.<sup><a href="https://arxiv.org/abs/2510.13257" target="_blank" rel="noopener" title="Li et al. GRIDAI, Generating and Repairing Intrusion Detection Rules via Collaboration among Multiple LLM-based Agents. arXiv 2510.13257, 2025.">14</a></sup> O artigo não descreve regressão, teste diferencial, mutação nem a contribuição de cada checagem.</div></details>
+          <details><summary>RulePilot, ICSE 2026</summary><div>Um agente com LLM gera regras de segurança para logs do Splunk e confere se cada regra ficou estrita ou frouxa demais.<sup><a href="https://doi.org/10.1145/3744916.3773249" target="_blank" rel="noopener" title="RulePilot, An LLM-Powered Agent for Security Rule Generation. ICSE, 2026.">15</a></sup> O foco é gerar regras, sem refatoração e sem comparar o papel de cada verificação.</div></details>
+          <details><summary>ARuleCon, WWW 2026</summary><div>Um agente converte regras entre formatos de SIEM, como Splunk e KQL, e roda a regra de origem e a de destino em ambiente de teste para conferir se agem igual.<sup><a href="https://doi.org/10.1145/3774904.3792458" target="_blank" rel="noopener" title="ARuleCon, Agentic Security Rule Conversion. ACM Web Conference (WWW), 2026.">16</a></sup> É parente do teste diferencial, mas aplicado só à conversão.</div></details>
+          <details><summary>Yamamoto e Katsurai, CIKM 2026</summary><div>Um LLM escreve uma especificação da detecção, e um laço de síntese guiada por contraexemplos usa tráfego benigno para refiná-la antes de virar regra do Suricata.<sup><a href="https://doi.org/10.1145/3799682.3840077" target="_blank" rel="noopener" title="Yamamoto e Katsurai. Verification-Guided Specification Synthesis with Large Language Models for Intrusion Detection Rules. ACM CIKM, 2026.">17</a></sup> Usa um verificador formal na geração, sem refatoração e sem os demais testes.</div></details>
+          <details><summary>RuleGenie, RuleProof e SigmaMutant</summary><div>O <a href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener">RuleGenie</a> usa recomendações de um LLM para enxugar conjuntos de regras de SIEM, com uma pessoa aplicando as mudanças.<sup><a href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener" title="RuleGenie, SIEM Detection Rule Set Optimization. arXiv 2505.06701, 2025.">18</a></sup> O RuleProof analisa regras Sigma em busca de lógica morta, regressões e duplicatas. O SigmaMutant faz análise de mutação em regras Sigma.<sup><a href="#r-tools" title="RuleProof e SigmaMutant, ferramentas de código aberto para regras Sigma (repositórios no GitHub).">19</a></sup> Nenhum dos três usa um agente para propor regras.</div></details>
+
+          <div class="good"><b>Lacuna.</b> Os trabalhos publicados no ICSE, no WWW e no CIKM cobrem uma parte cada. Na busca preliminar, nenhum combina o agente a várias verificações e mede a contribuição de cada uma.</div>
+          <div class="warn"><b>Limitação.</b> O GRIDAI, trabalho mais próximo, é um preprint de 2025. A revisão sistemática começa por ele e busca versões publicadas e trabalhos que o citem.</div>
+        </div>
+      </section>
+
+      <!-- 7. Avaliação -->
+      <section class="sec leaf" id="avaliacao">
+        <div class="head"><span class="num">7</span><h2>Desenho da avaliação</h2>
+          <p>Os mesmos pedidos de manutenção rodam em três configurações, com os mesmos dados, e os resultados são comparados.</p></div>
+        <div class="body">
+          <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Três configurações. Agente sozinho, agente com um portão por vez, agente com todos os portões. Cada uma é repetida várias vezes, representado por um dado.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <rect x="6" y="6" width="250" height="200" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <use href="#robo" x="96" y="26" width="70" height="77" />
+              <text x="131" y="140" font-weight="800" font-size="15">Agente sozinho</text>
+              <text x="131" y="162" font-size="14">a referência, sem</text>
+              <text x="131" y="180" font-size="14">nenhum portão</text>
+
+              <rect x="275" y="6" width="250" height="200" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <use href="#robo" x="300" y="26" width="70" height="77" />
+              <g fill="#d4f3ef" stroke="#1f2433" stroke-width="3"><rect x="400" y="40" width="12" height="60" /><rect x="440" y="40" width="12" height="60" /></g>
+              <line x1="394" y1="38" x2="458" y2="38" stroke="#1f2433" stroke-width="4" />
+              <text x="400" y="140" font-weight="800" font-size="15">Um portão por vez</text>
+              <text x="400" y="162" font-size="14">mostra a contribuição</text>
+              <text x="400" y="180" font-size="14">isolada de cada técnica</text>
+
+              <rect x="544" y="6" width="250" height="200" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3" />
+              <use href="#robo" x="556" y="26" width="64" height="70" />
+              <g fill="#d4f3ef" stroke="#1f2433" stroke-width="3"><rect x="632" y="40" width="10" height="60" /><rect x="660" y="40" width="10" height="60" /><rect x="688" y="40" width="10" height="60" /><rect x="716" y="40" width="10" height="60" /></g>
+              <line x1="626" y1="38" x2="732" y2="38" stroke="#1f2433" stroke-width="4" />
+              <use href="#escudo" x="742" y="52" width="36" height="42" />
+              <text x="669" y="140" font-weight="800" font-size="15">Todos os portões</text>
+              <text x="669" y="162" font-size="14">o efeito do</text>
+              <text x="669" y="180" font-size="14">pipeline completo</text>
+
+              <use href="#dado" x="330" y="214" width="40" height="40" />
+              <text x="382" y="240" text-anchor="start" font-size="14" font-weight="700">cada configuração roda mais de uma vez</text>
+            </g>
+          </svg>
+          <p>Como o modelo pode responder diferente ao mesmo pedido, cada configuração será repetida, e os resultados vão mostrar a variação entre execuções.<sup><a href="https://doi.org/10.1145/3697010" target="_blank" rel="noopener" title="Ouyang et al. An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. ACM TOSEM, 2025.">7</a></sup> Manter pedidos e dados fixos permite atribuir à verificação a diferença de qualidade.</p>
+          <h3>Critérios candidatos de qualidade</h3>
+          <svg class="fig" viewBox="0 0 800 110" role="img" aria-label="Cinco exemplos de critério de qualidade.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle" font-size="14" font-weight="800">
+              <rect x="6" y="10" width="148" height="80" rx="40" fill="#ffe3dd" stroke="#1f2433" stroke-width="3" /><text x="80" y="46">ataques</text><text x="80" y="64">detectados</text>
+              <rect x="166" y="10" width="148" height="80" rx="40" fill="#fff3c7" stroke="#1f2433" stroke-width="3" /><text x="240" y="46">alarmes</text><text x="240" y="64">falsos</text>
+              <rect x="326" y="10" width="148" height="80" rx="40" fill="#dbe9ff" stroke="#1f2433" stroke-width="3" /><text x="400" y="46">comportamento</text><text x="400" y="64">preservado</text>
+              <rect x="486" y="10" width="148" height="80" rx="40" fill="#d4f3ef" stroke="#1f2433" stroke-width="3" /><text x="560" y="46">tamanho do</text><text x="560" y="64">conjunto</text>
+              <rect x="646" y="10" width="148" height="80" rx="40" fill="#e9dffb" stroke="#1f2433" stroke-width="3" /><text x="720" y="46">custo por</text><text x="720" y="64">mudança aceita</text>
+            </g>
+          </svg>
+          <p class="cap">Critérios candidatos. A qualidade depende do contexto de cada conjunto de regras, e definir os critérios é um dos objetivos específicos.</p>
+          <div class="big" style="border-left-color: var(--grape); background: var(--grape-bg)">Pergunta de pesquisa. Em que medida técnicas de refatoração e de verificação de software melhoram a qualidade das regras de detecção de intrusão geradas e refatoradas por agentes de IA?</div>
+        </div>
+      </section>
+
+      <!-- 8. Etapas -->
+      <section class="sec sun" id="caminho">
+        <div class="head"><span class="num">8</span><h2>Etapas</h2></div>
+        <div class="body">
+          <svg class="fig" viewBox="0 0 800 210" role="img" aria-label="Três etapas. Revisão da literatura e critérios. Artefato e ambiente. Verificações e experimentos.">
+            <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle">
+              <line x1="120" y1="60" x2="680" y2="60" stroke="#1f2433" stroke-width="5" />
+              <g>
+                <circle cx="120" cy="60" r="36" fill="#dbe9ff" stroke="#1f2433" stroke-width="4" />
+                <text x="120" y="68" font-size="24" font-weight="900">1</text>
+                <text x="120" y="126" font-weight="800" font-size="16">Revisão</text>
+                <text x="120" y="148" font-size="14">revisão da literatura</text>
+                <text x="120" y="166" font-size="14">e critérios de qualidade</text>
+              </g>
+              <g>
+                <circle cx="400" cy="60" r="36" fill="#e9dffb" stroke="#1f2433" stroke-width="4" />
+                <text x="400" y="68" font-size="24" font-weight="900">2</text>
+                <text x="400" y="126" font-weight="800" font-size="16">Artefato</text>
+                <text x="400" y="148" font-size="14">artefato com o agente e</text>
+                <text x="400" y="166" font-size="14">ambiente de avaliação</text>
+              </g>
+              <g>
+                <circle cx="680" cy="60" r="36" fill="#dcf5e3" stroke="#1f2433" stroke-width="4" />
+                <text x="680" y="68" font-size="24" font-weight="900">3</text>
+                <text x="680" y="126" font-weight="800" font-size="16">Experimentos</text>
+                <text x="680" y="148" font-size="14">verificações completas</text>
+                <text x="680" y="166" font-size="14">e experimentos</text>
+              </g>
+            </g>
+          </svg>
+          <p>O ambiente de avaliação usa conjuntos públicos de regras de um IDS de código aberto e dados rotulados, com eventos de ataque e eventos normais.</p>
+        </div>
+      </section>
+
+      <!-- 9. Decisões de desenho -->
+      <section class="sec coral" id="perguntas">
+        <div class="head"><span class="num">9</span><h2>Decisões de desenho e limitações</h2>
+          <p>Justificativas das principais escolhas da proposta.</p></div>
+        <div class="body">
+          <details><summary>Regras em vez de aprendizado de máquina</summary><div>Regras são legíveis, testáveis e explicáveis. Detectores de aprendizado de máquina são estudados há décadas, mas ataques raros, erros caros e saídas difíceis de interpretar limitam seu uso em produção.<sup><a href="https://doi.org/10.1109/SP.2010.25" target="_blank" rel="noopener" title="Sommer e Paxson. Outside the Closed World, On Using Machine Learning for Network Intrusion Detection. IEEE Symposium on Security and Privacy, 2010.">1</a></sup></div></details>
+          <details><summary>Agente em vez de gerador automático clássico</summary><div>A entrada não tem estrutura fixa. Alertas de vulnerabilidade, relatórios e capturas precisam ser interpretados antes de virar regra. Um sintetizador sem modelo aprendido precisaria de uma especificação formal, que esse material raramente traz. Geradores antigos, como o Autograph, cobriam uma só família de ataques e um só formato.<sup><a href="https://www.usenix.org/legacy/event/sec04/tech/kim.html" target="_blank" rel="noopener" title="Kim e Karp. Autograph, Toward Automated, Distributed Worm Signature Detection. USENIX Security, 2004.">20</a></sup></div></details>
+          <details><summary>Diferença em relação ao GRIDAI</summary><div>Ele gera e repara regras com agentes e testa com capturas de ataque. O artigo não descreve refatoração, regressão, teste diferencial, mutação nem a contribuição de cada verificação. Esta proposta mede essa contribuição.</div></details>
+          <details><summary>Sobreajuste à bateria de testes</summary><div>Os testes só cobrem os casos da bateria, então uma regra pode passar e ainda errar fora dela. A análise de mutação mede se a bateria é forte, e a avaliação reporta essa limitação.</div></details>
+          <details><summary>Custo e latência do agente</summary><div>O agente fica fora do caminho do tráfego. O IDS continua analisando eventos em tempo real, e o agente só age quando uma regra precisa mudar, numa escala de horas ou dias. O custo que importa é o de cada mudança aceita.</div></details>
+          <details><summary>Independência de modelo</summary><div>Modelos mudam rápido. A pergunta é sobre o papel da verificação, então o trabalho continua válido quando surgir um modelo novo, seja grande ou pequeno.</div></details>
+          <details><summary>Qualidade de uma regra</summary><div>Depende do contexto. Exemplos são ataques detectados, alarmes falsos, comportamento preservado após refatoração e tamanho do conjunto. Definir os critérios é o segundo objetivo específico.</div></details>
+          <details><summary>Linha de pesquisa</summary><div>Engenharia de Software Aplicada. O trabalho aplica refatoração, testes de regressão, testes diferenciais, análise estática e análise de mutação a um domínio onde quase não foram usados, a manutenção de regras de IDS.</div></details>
+          <details><summary>Glossário</summary><div>
+            <p><b>Agente de IA.</b> Programa que planeja e age com ferramentas para cumprir um objetivo.</p>
+            <p><b>Determinístico.</b> Que dá sempre a mesma resposta para a mesma entrada.</p>
+            <p><b>Falso positivo.</b> Alerta disparado por um evento que não é ataque.</p>
+            <p><b>Refatoração.</b> Mudar a forma sem mudar o comportamento.</p>
+            <p><b>Regra sombreada.</b> Regra que nunca dispara porque outra regra combina antes.</p>
+            <p><b>Teste de regressão.</b> Teste que confere se o que funcionava continua funcionando.</p>
+            <p><b>Teste diferencial.</b> Roda duas versões com a mesma entrada e compara as saídas.</p>
+            <p><b>Análise de mutação.</b> Altera o código de propósito para verificar se os testes detectam a alteração.</p>
+          </div></details>
+        </div>
+      </section>
+
+      <section class="sec" id="refs" style="box-shadow: 8px 8px 0 var(--line)">
+        <div class="head"><h2>Referências</h2></div>
+        <div class="body">
+          <ol class="refs">
+            <li id="r-sommer">Sommer e Paxson. Outside the Closed World, On Using Machine Learning for Network Intrusion Detection. IEEE Symposium on Security and Privacy, 2010. <a class="ext" href="https://doi.org/10.1109/SP.2010.25" target="_blank" rel="noopener">doi.org/10.1109/SP.2010.25</a></li>
+            <li id="r-asad">Asad et al. Dynamical Analysis of Diversity in Rule-Based Open Source Network Intrusion Detection Systems. Empirical Software Engineering, 2022. <a class="ext" href="https://doi.org/10.1007/s10664-021-10046-w" target="_blank" rel="noopener">doi.org/10.1007/s10664-021-10046-w</a></li>
+            <li id="r-exclusion">The Exclusion Ratchet, False-Positive Suppression Accumulates and Persists in Detection Rule Repositories. arXiv 2608.31062, 2026. <a class="ext" href="https://arxiv.org/abs/2608.31062" target="_blank" rel="noopener">arxiv.org/abs/2608.31062</a></li>
+            <li id="r-howitsmade">“How It's Made, Uncovering Detection Engineering Processes for Network Intrusion Detection Rules”. Workshop on Traffic Measurements for Cybersecurity, 2026. <a class="ext" href="https://doi.org/10.1145/3846375.3849098" target="_blank" rel="noopener">doi.org/10.1145/3846375.3849098</a></li>
+            <li id="r-alahmadi">Alahmadi et al. 99% False Positives, A Qualitative Study of SOC Analysts' Perspectives on Security Alarms. USENIX Security, 2022. <a class="ext" href="https://www.usenix.org/conference/usenixsecurity22/presentation/alahmadi" target="_blank" rel="noopener">www.usenix.org/conference/usenixsecurity22/presentation/alahmadi</a></li>
+            <li id="r-wang">Wang et al. A Survey on Large Language Model Based Autonomous Agents. Frontiers of Computer Science, 2024. <a class="ext" href="https://doi.org/10.1007/s11704-024-40231-1" target="_blank" rel="noopener">doi.org/10.1007/s11704-024-40231-1</a></li>
+            <li id="r-ouyang">Ouyang et al. An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. ACM TOSEM, 2025. <a class="ext" href="https://doi.org/10.1145/3697010" target="_blank" rel="noopener">doi.org/10.1145/3697010</a></li>
+            <li id="r-mens">Mens e Tourwé. A Survey of Software Refactoring. IEEE TSE, 2004. <a class="ext" href="https://doi.org/10.1109/TSE.2004.1265817" target="_blank" rel="noopener">doi.org/10.1109/TSE.2004.1265817</a></li>
+            <li id="r-yoo">Yoo e Harman. Regression Testing Minimization, Selection and Prioritization, A Survey. STVR, 2012. <a class="ext" href="https://doi.org/10.1002/stvr.430" target="_blank" rel="noopener">doi.org/10.1002/stvr.430</a></li>
+            <li id="r-mckeeman">McKeeman. Differential Testing for Software. Digital Technical Journal, 1998.</li>
+            <li id="r-alshaer">Al-Shaer e Hamed. Discovery of Policy Anomalies in Distributed Firewalls. IEEE INFOCOM, 2004. <a class="ext" href="https://doi.org/10.1109/INFCOM.2004.1354680" target="_blank" rel="noopener">doi.org/10.1109/INFCOM.2004.1354680</a></li>
+            <li id="r-jia">Jia e Harman. An Analysis and Survey of the Development of Mutation Testing. IEEE TSE, 2011. <a class="ext" href="https://doi.org/10.1109/TSE.2010.62" target="_blank" rel="noopener">doi.org/10.1109/TSE.2010.62</a></li>
+            <li id="r-cadp">Bridging Threat Models and Detections, Formal Verification via CADP. EPTCS 427, 2025. <a class="ext" href="https://doi.org/10.4204/EPTCS.427.5" target="_blank" rel="noopener">doi.org/10.4204/EPTCS.427.5</a></li>
+            <li id="r-gridai">Li et al. GRIDAI, Generating and Repairing Intrusion Detection Rules via Collaboration among Multiple LLM-based Agents. arXiv 2510.13257, 2025. <a class="ext" href="https://arxiv.org/abs/2510.13257" target="_blank" rel="noopener">arxiv.org/abs/2510.13257</a></li>
+            <li id="r-rulepilot">RulePilot, An LLM-Powered Agent for Security Rule Generation. ICSE, 2026. <a class="ext" href="https://doi.org/10.1145/3744916.3773249" target="_blank" rel="noopener">doi.org/10.1145/3744916.3773249</a></li>
+            <li id="r-arulecon">ARuleCon, Agentic Security Rule Conversion. ACM Web Conference (WWW), 2026. <a class="ext" href="https://doi.org/10.1145/3774904.3792458" target="_blank" rel="noopener">doi.org/10.1145/3774904.3792458</a></li>
+            <li id="r-yamamoto">Yamamoto e Katsurai. Verification-Guided Specification Synthesis with Large Language Models for Intrusion Detection Rules. ACM CIKM, 2026. <a class="ext" href="https://doi.org/10.1145/3799682.3840077" target="_blank" rel="noopener">doi.org/10.1145/3799682.3840077</a></li>
+            <li id="r-rulegenie">RuleGenie, SIEM Detection Rule Set Optimization. arXiv 2505.06701, 2025. <a class="ext" href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener">arxiv.org/abs/2505.06701</a></li>
+            <li id="r-tools">RuleProof e SigmaMutant, ferramentas de código aberto para regras Sigma (repositórios no GitHub). <a class="ext" href="https://github.com/DKtech-dev/RuleProof" target="_blank" rel="noopener">github.com/DKtech-dev/RuleProof</a> e <a class="ext" href="https://github.com/sneerx/sigmamutant" target="_blank" rel="noopener">github.com/sneerx/sigmamutant</a></li>
+            <li id="r-autograph">Kim e Karp. Autograph, Toward Automated, Distributed Worm Signature Detection. USENIX Security, 2004. <a class="ext" href="https://www.usenix.org/legacy/event/sec04/tech/kim.html" target="_blank" rel="noopener">www.usenix.org/legacy/event/sec04/tech/kim.html</a></li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent, text) => {
+        const n = document.createElementNS(NS, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        if (text !== undefined) n.textContent = text;
+        if (parent) parent.appendChild(n);
+        return n;
+      };
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* grade de 100 sinos */
+      (() => {
+        const g = document.getElementById("grade-sinos");
+        for (let i = 0; i < 100; i++) {
+          const col = i % 25, row = Math.floor(i / 25);
+          const u = el("use", { href: "#sino", x: 22 + col * 31, y: 6 + row * 27, width: 24, height: 24 }, g);
+          if (i !== 62) u.setAttribute("opacity", "0.28");
+          else u.setAttribute("style", "filter: drop-shadow(0 0 0 #ff6b57)");
+        }
+        const red = g.children[62];
+        const r = el("circle", { cx: 22 + (62 % 25) * 31 + 12, cy: 6 + 2 * 27 + 12, r: 15, fill: "none", stroke: "#ff6b57", "stroke-width": 3 }, g);
+      })();
+
+      /* passo a passo do IDS */
+      (() => {
+        const ids = ["ids-fonte", "ids-caixa", "ids-normal", "ids-alerta"];
+        const textos = [
+          "1. Eventos chegam da rede ou dos logs de um sistema. O IDS vê cada um deles.",
+          "2. O IDS compara cada evento com o livro de regras, uma por uma.",
+          "3. Se nenhuma regra combina, o evento segue sem gerar alerta.",
+          "4. Se alguma regra combina, o IDS toca o alarme e o analista recebe um alerta para investigar.",
+        ];
+        const cap = document.getElementById("ids-cap");
+        const [bStart, bNext, bAll] = document.querySelectorAll("#ids-ctrl button");
+        let i = -1;
+        const show = () => {
+          ids.forEach((id, k) => document.getElementById(id).setAttribute("class", k === i ? "lit" : "dim"));
+          document.getElementById("ids-trilho").setAttribute("class", "dim");
+          cap.textContent = textos[i];
+          bNext.disabled = i >= ids.length - 1;
+        };
+        bStart.onclick = () => { i = 0; show(); bAll.disabled = false; };
+        bNext.onclick = () => { i++; show(); };
+        bAll.onclick = () => {
+          i = -1;
+          ids.concat("ids-trilho").forEach((id) => document.getElementById(id).removeAttribute("class"));
+          cap.textContent = "Os envelopes verdes são eventos normais e o vermelho é um ataque.";
+          bNext.disabled = true; bAll.disabled = true;
+        };
+      })();
+
+      /* mapa operação para técnica */
+      (() => {
+        const g = document.getElementById("mapa-tecnicas");
+        const linhas = [
+          ["Criar uma regra nova", "Testes de regressão", "9", "https://doi.org/10.1002/stvr.430", "#ffe3dd"],
+          ["Juntar regras parecidas", "Refatoração", "8", "https://doi.org/10.1109/TSE.2004.1265817", "#dbe9ff"],
+          ["Conferir a refatoração", "Teste diferencial", "10", "#r-mckeeman", "#d4f3ef"],
+          ["Achar regras repetidas", "Análise estática", "11", "https://doi.org/10.1109/INFCOM.2004.1354680", "#e9dffb"],
+          ["Medir a força dos testes", "Análise de mutação", "12", "https://doi.org/10.1109/TSE.2010.62", "#fff3c7"],
+        ];
+        linhas.forEach(([op, tec, n, href, cor], k) => {
+          const y = 12 + k * 66;
+          el("rect", { x: 10, y, width: 300, height: 50, rx: 10, fill: "#fff", stroke: "#1f2433", "stroke-width": 3 }, g);
+          el("text", { x: 160, y: y + 31, "text-anchor": "middle", "font-weight": 700 }, g, op);
+          el("line", { x1: 316, y1: y + 25, x2: 474, y2: y + 25, stroke: "#1f2433", "stroke-width": 3, "marker-end": "url(#seta)" }, g);
+          el("rect", { x: 480, y, width: 310, height: 50, rx: 25, fill: cor, stroke: "#1f2433", "stroke-width": 3 }, g);
+          const t = el("text", { x: 635, y: y + 31, "text-anchor": "middle", "font-weight": 800 }, g, tec + " ");
+          const a = el("a", href.startsWith("#") ? { href } : { href, target: "_blank", rel: "noopener" }, t);
+          el("tspan", { fill: "#2f80ed", "font-size": 11, "baseline-shift": "super" }, a, n);
+        });
+        el("text", { x: 160, y: 346, "text-anchor": "middle", fill: "#5f6675", "font-size": 13, "font-weight": 700 }, g, "o que o agente faz");
+        el("text", { x: 635, y: 346, "text-anchor": "middle", fill: "#5f6675", "font-size": 13, "font-weight": 700 }, g, "técnica que verifica");
+      })();
+
+      /* tabela do teste diferencial */
+      (() => {
+        const g = document.getElementById("tabela-diff");
+        const ev = [["GET /login com ' OR 1=1 na porta 80", 1], ["GET /login com ' OR 1=1 na porta 8080", 1], ["GET /home na porta 80", 0], ["POST /busca na porta 8080", 0], ["GET /login com ' OR 1=1 na porta 443", 0]];
+        const x0 = 10, y0 = 150, cw = [430, 110, 110, 120], h = 36;
+        const heads = ["Evento de teste", "Antes", "Depois", "Igual?"];
+        let x = x0;
+        heads.forEach((hd, c) => {
+          el("rect", { x, y: y0, width: cw[c], height: h, fill: "#fff3c7", stroke: "#1f2433", "stroke-width": 2 }, g);
+          el("text", { x: x + cw[c] / 2, y: y0 + 23, "text-anchor": "middle", "font-weight": 800 }, g, hd);
+          x += cw[c];
+        });
+        ev.forEach(([nome, alerta], r) => {
+          let x = x0; const y = y0 + h * (r + 1);
+          const cells = [nome, alerta ? "🔔" : "·", alerta ? "🔔" : "·", "✓"];
+          cells.forEach((v, c) => {
+            el("rect", { x, y, width: cw[c], height: h, fill: c === 3 ? "#dcf5e3" : "#fff", stroke: "#1f2433", "stroke-width": 2 }, g);
+            el("text", { x: c === 0 ? x + 10 : x + cw[c] / 2, y: y + 23, "text-anchor": c === 0 ? "start" : "middle", "font-weight": c === 3 ? 900 : 500, fill: c === 3 ? "#2e9e4f" : "#1f2433", "font-family": c === 0 ? "ui-monospace, Menlo, monospace" : "system-ui, sans-serif", "font-size": c === 0 ? 13 : 15 }, g, v);
+            x += cw[c];
+          });
+        });
+      })();
+
+      /* simulador do pipeline */
+      (() => {
+        const svg = document.getElementById("pipe-svg");
+        const gates = document.getElementById("gates");
+        const nomes = [["Sintaxe", "ok?"], ["Sem regra", "repetida?"], ["Detecta sem", "alarme falso?"], ["Mesmos", "alertas?"]];
+        const xs = [230, 350, 470, 590];
+        const status = [];
+        xs.forEach((x, k) => {
+          const g = el("g", {}, gates);
+          el("rect", { x: x - 34, y: 150, width: 12, height: 80, fill: "#d4f3ef", stroke: "#1f2433", "stroke-width": 3 }, g);
+          el("rect", { x: x + 22, y: 150, width: 12, height: 80, fill: "#d4f3ef", stroke: "#1f2433", "stroke-width": 3 }, g);
+          el("rect", { x: x - 40, y: 140, width: 80, height: 12, rx: 4, fill: "#15a39a", stroke: "#1f2433", "stroke-width": 3 }, g);
+          el("text", { x, y: 254, "font-weight": 800, "font-size": 13 }, g, nomes[k][0]);
+          el("text", { x, y: 270, "font-weight": 800, "font-size": 13 }, g, nomes[k][1]);
+          const c = el("circle", { cx: x, cy: 118, r: 14, fill: "#fff", stroke: "#1f2433", "stroke-width": 3, class: "gate-status" }, g);
+          const t = el("text", { x, y: 124, "font-weight": 900, "font-size": 16 }, g, "");
+          status.push([c, t]);
+        });
+        el("text", { x: 410, y: 300, "font-size": 13, fill: "#5f6675" }, gates, "do portão mais barato para o mais caro →");
+
+        const card = document.getElementById("card");
+        const cardBg = document.getElementById("card-bg");
+        const volta = document.getElementById("pipe-volta");
+        const voltaTxt = document.getElementById("pipe-volta-txt");
+        const cap = document.getElementById("pipe-cap");
+        const botoes = document.querySelectorAll("#pipe-ctrl button");
+        let pos = { x: 130, y: 186 };
+        const setPos = (x, y) => { pos = { x, y }; card.setAttribute("transform", `translate(${x} ${y})`); };
+        const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+        const move = (x, y, ms) => new Promise((res) => {
+          if (reduce) { setPos(x, y); return res(); }
+          const a = { ...pos }, t0 = performance.now();
+          const step = (t) => {
+            const p = Math.min(1, (t - t0) / ms), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            setPos(a.x + (x - a.x) * e, a.y + (y - a.y) * e);
+            p < 1 ? requestAnimationFrame(step) : res();
+          };
+          requestAnimationFrame(step);
+        });
+        const along = (path, ms) => new Promise((res) => {
+          const L = path.getTotalLength();
+          if (reduce) { const q = path.getPointAtLength(L); setPos(q.x - 24, q.y - 15); return res(); }
+          const t0 = performance.now();
+          const step = (t) => {
+            const p = Math.min(1, (t - t0) / ms), q = path.getPointAtLength(L * p);
+            setPos(q.x - 24, q.y - 15);
+            p < 1 ? requestAnimationFrame(step) : res();
+          };
+          requestAnimationFrame(step);
+        });
+        const mark = (k, ok) => {
+          status[k][0].setAttribute("fill", ok ? "#2e9e4f" : "#ff6b57");
+          status[k][1].setAttribute("fill", "#fff");
+          status[k][1].textContent = ok ? "✓" : "✗";
+        };
+        const reset = () => {
+          status.forEach(([c, t]) => { c.setAttribute("fill", "#fff"); t.textContent = ""; });
+          volta.setAttribute("opacity", 0); voltaTxt.setAttribute("opacity", 0);
+          cardBg.setAttribute("fill", "#fff3c7");
+          setPos(130, 186);
+        };
+        const cenarios = {
+          sintaxe: [0, "O parser do IDS não entendeu a regra. Faltou fechar um parêntese, por exemplo."],
+          repetida: [1, "A análise estática viu que uma regra existente já cobre o mesmo caso, então a nova seria redundante."],
+          falso: [2, "Nos eventos de teste, a regra tocou o alarme para tráfego normal. Isso é um alarme falso."],
+          refat: [3, "Era uma refatoração, mas o teste diferencial achou um evento em que os alertas antes e depois são diferentes."],
+        };
+        const passa = async (de) => {
+          for (let k = de; k < 4; k++) {
+            await move(xs[k] - 24, 186, 700);
+            mark(k, true);
+            cap.textContent = ["Portão 1. A sintaxe está correta.", "Portão 2. Nenhuma regra existente já faz o mesmo.", "Portão 3. A regra detecta o ataque e fica quieta nos eventos normais.", "Portão 4. Os alertas são os mesmos de antes, quando a mudança é uma refatoração."][k];
+            await wait(500);
+          }
+          await move(714, 214, 800);
+          cardBg.setAttribute("fill", "#dcf5e3");
+          cap.textContent = "Passou por todos os portões. A regra é aceita e pode entrar em uso.";
+        };
+        const run = async (sc) => {
+          botoes.forEach((b) => (b.disabled = true));
+          reset();
+          cap.textContent = "O agente propõe uma regra.";
+          await wait(600);
+          if (sc === "ok") { await passa(0); }
+          else {
+            const [falha, motivo] = cenarios[sc];
+            for (let k = 0; k < falha; k++) { await move(xs[k] - 24, 186, 700); mark(k, true); await wait(300); }
+            await move(xs[falha] - 24, 186, 700);
+            mark(falha, false);
+            cardBg.setAttribute("fill", "#ffe3dd");
+            cap.textContent = "Barrada no portão " + (falha + 1) + ". " + motivo;
+            await wait(1400);
+            const gx = xs[falha];
+            volta.setAttribute("d", `M${gx} 100 C${gx} 30 72 30 72 120`);
+            voltaTxt.setAttribute("x", (gx + 72) / 2); voltaTxt.setAttribute("y", 40);
+            volta.setAttribute("opacity", 1); voltaTxt.setAttribute("opacity", 1);
+            await along(volta, 1400);
+            await move(130, 186, 400);
+            cap.textContent = "A regra volta ao agente com o motivo e o evento que mostrou o erro. O agente corrige e tenta de novo.";
+            await wait(1800);
+            volta.setAttribute("opacity", 0); voltaTxt.setAttribute("opacity", 0);
+            status.forEach(([c, t]) => { c.setAttribute("fill", "#fff"); t.textContent = ""; });
+            cardBg.setAttribute("fill", "#fff3c7");
+            await passa(0);
+          }
+          botoes.forEach((b) => (b.disabled = false));
+        };
+        botoes.forEach((b) => (b.onclick = () => run(b.dataset.sc)));
+      })();
+    </script>
+  </body>
+</html>
