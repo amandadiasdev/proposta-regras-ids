@@ -74,6 +74,13 @@
         border: 2px solid var(--line); border-left: 12px solid var(--sun);
         background: var(--sun-bg); border-radius: 10px; padding: 14px 18px; margin: 18px 0 4px;
       }
+      .objs { list-style: none; counter-reset: obj; padding: 0; margin: 10px 0 4px; }
+      .objs li { counter-increment: obj; position: relative; padding: 8px 12px 8px 52px; margin: 8px 0; border: 2px solid var(--line); border-radius: 10px; background: #fff; }
+      .objs li::before {
+        content: counter(obj); position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+        width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+        border: 2px solid var(--line); border-radius: 50%; background: var(--sun); font-weight: 900;
+      }
       .note {
         border: 2px solid var(--line); border-left: 10px solid var(--sky);
         background: var(--sky-bg); border-radius: 8px; padding: 10px 14px; margin: 12px 0;
@@ -668,9 +675,9 @@ p, li, blockquote {
               <text x="382" y="240" text-anchor="start" font-size="14" font-weight="700">cada configuração roda mais de uma vez</text>
             </g>
           </svg>
-          <p>Como o modelo pode responder diferente ao mesmo pedido, cada configuração será repetida, e os resultados vão mostrar a variação entre execuções.<sup><a href="https://doi.org/10.1145/3697010" target="_blank" rel="noopener" title="Ouyang et al. An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. ACM TOSEM, 2025.">7</a></sup> Manter pedidos e dados fixos permite atribuir à verificação a diferença de qualidade.</p>
-          <h3>Critérios candidatos de qualidade</h3>
-          <svg class="fig" viewBox="0 0 800 110" role="img" aria-label="Cinco exemplos de critério de qualidade.">
+          <p>Como o modelo pode responder diferente ao mesmo pedido, cada configuração será repetida, e os resultados vão mostrar a variação entre execuções.<sup><a href="https://doi.org/10.1145/3697010" target="_blank" rel="noopener" title="Ouyang et al. An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. ACM TOSEM, 2025.">7</a></sup> Como só a verificação muda entre as configurações, qualquer diferença nas regras pode ser atribuída a ela.</p>
+          <h3>Critérios candidatos de qualidade e custo</h3>
+          <svg class="fig" viewBox="0 0 800 110" role="img" aria-label="Quatro critérios candidatos de qualidade das regras e o custo do agente por mudança aceita.">
             <g font-family="system-ui, sans-serif" fill="#1f2433" text-anchor="middle" font-size="14" font-weight="800">
               <rect x="6" y="10" width="148" height="80" rx="40" fill="#ffe3dd" stroke="#1f2433" stroke-width="3" /><text x="80" y="46">ataques</text><text x="80" y="64">detectados</text>
               <rect x="166" y="10" width="148" height="80" rx="40" fill="#fff3c7" stroke="#1f2433" stroke-width="3" /><text x="240" y="46">alarmes</text><text x="240" y="64">falsos</text>
@@ -679,8 +686,16 @@ p, li, blockquote {
               <rect x="646" y="10" width="148" height="80" rx="40" fill="#e9dffb" stroke="#1f2433" stroke-width="3" /><text x="720" y="46">custo por</text><text x="720" y="64">mudança aceita</text>
             </g>
           </svg>
-          <p class="cap">Critérios candidatos. A qualidade depende do contexto de cada conjunto de regras, e definir os critérios é um dos objetivos específicos.</p>
-          <div class="big" style="border-left-color: var(--grape); background: var(--grape-bg)">Pergunta de pesquisa. Em que medida técnicas de refatoração e de verificação de software melhoram a qualidade das regras de detecção de intrusão geradas e refatoradas por agentes de IA?</div>
+          <p class="cap">Os quatro primeiros são critérios candidatos de qualidade das regras, que dependem do contexto de cada conjunto. O último mede o custo do agente.</p>
+          <div class="big" style="border-left-color: var(--grape); background: var(--grape-bg)">Pergunta de pesquisa. Em que medida técnicas de verificação de software melhoram a qualidade das regras de detecção de intrusão geradas e refatoradas por agentes de IA?</div>
+          <p style="margin-top: 14px">A pergunta se desdobra em cinco objetivos específicos.</p>
+          <ol class="objs">
+            <li>Revisar trabalhos sobre geração, reparo, refatoração e verificação de regras de IDS.</li>
+            <li>Definir critérios de qualidade para regras de detecção de intrusão.</li>
+            <li>Desenvolver o agente e o seu pipeline de verificação.</li>
+            <li>Montar um ambiente de avaliação com conjuntos públicos de regras de IDS e dados rotulados.</li>
+            <li>Medir como cada procedimento de verificação afeta a qualidade das regras e o custo do agente.</li>
+          </ol>
         </div>
       </section>
 
@@ -724,13 +739,13 @@ p, li, blockquote {
           <p>Justificativas das principais escolhas da proposta.</p></div>
         <div class="body">
           <details><summary>Regras em vez de aprendizado de máquina</summary><div>Regras são legíveis, testáveis e explicáveis. Detectores de aprendizado de máquina são estudados há décadas, mas ataques raros, erros caros e saídas difíceis de interpretar limitam seu uso em produção.<sup><a href="https://doi.org/10.1109/SP.2010.25" target="_blank" rel="noopener" title="Sommer e Paxson. Outside the Closed World, On Using Machine Learning for Network Intrusion Detection. IEEE Symposium on Security and Privacy, 2010.">1</a></sup></div></details>
-          <details><summary>Agente em vez de gerador automático clássico</summary><div>A entrada não tem estrutura fixa. Alertas de vulnerabilidade, relatórios e capturas precisam ser interpretados antes de virar regra. Um sintetizador sem modelo aprendido precisaria de uma especificação formal, que esse material raramente traz. Geradores antigos, como o Autograph, cobriam uma só família de ataques e um só formato.<sup><a href="https://www.usenix.org/legacy/event/sec04/tech/kim.html" target="_blank" rel="noopener" title="Kim e Karp. Autograph, Toward Automated, Distributed Worm Signature Detection. USENIX Security, 2004.">20</a></sup></div></details>
+          <details><summary>Agente em vez de gerador automático clássico</summary><div>A entrada não tem estrutura fixa. Alertas de vulnerabilidade, relatórios e capturas precisam ser interpretados antes de virar regra. Um sintetizador sem modelo aprendido precisaria de uma especificação formal, que esse material raramente traz. Geradores antigos, como o Autograph, cobriam uma só família de ataques e um só formato.<sup><a href="https://www.usenix.org/legacy/event/sec04/tech/kim.html" target="_blank" rel="noopener" title="Kim e Karp. Autograph, Toward Automated, Distributed Worm Signature Detection. USENIX Security, 2004.">20</a></sup> Uma revisão sistemática recente propõe combinar IA generativa e IA agêntica no desenho da próxima geração de IDS de rede.<sup><a href="https://doi.org/10.1007/s10207-026-01361-8" target="_blank" rel="noopener" title="Ahmed et al. Generative and Agentic Artificial Intelligence for Network Intrusion Detection, A Systematic Literature Review. International Journal of Information Security, 2026.">21</a></sup></div></details>
           <details><summary>Diferença em relação ao GRIDAI</summary><div>Ele gera e repara regras com agentes e testa com capturas de ataque. O artigo não descreve refatoração, regressão, teste diferencial, mutação nem a contribuição de cada verificação. Esta proposta mede essa contribuição.</div></details>
           <details><summary>Sobreajuste à bateria de testes</summary><div>Os testes só cobrem os casos da bateria, então uma regra pode passar e ainda errar fora dela. A análise de mutação mede se a bateria é forte, e a avaliação reporta essa limitação.</div></details>
           <details><summary>Custo e latência do agente</summary><div>O agente fica fora do caminho do tráfego. O IDS continua analisando eventos em tempo real, e o agente só age quando uma regra precisa mudar, numa escala de horas ou dias. O custo que importa é o de cada mudança aceita.</div></details>
           <details><summary>Independência de modelo</summary><div>Modelos mudam rápido. A pergunta é sobre o papel da verificação, então o trabalho continua válido quando surgir um modelo novo, seja grande ou pequeno.</div></details>
           <details><summary>Qualidade de uma regra</summary><div>Depende do contexto. Exemplos são ataques detectados, alarmes falsos, comportamento preservado após refatoração e tamanho do conjunto. Definir os critérios é o segundo objetivo específico.</div></details>
-          <details><summary>Linha de pesquisa</summary><div>Engenharia de Software Aplicada. O trabalho aplica refatoração, testes de regressão, testes diferenciais, análise estática e análise de mutação a um domínio onde quase não foram usados, a manutenção de regras de IDS.</div></details>
+          <details><summary>Linha de pesquisa</summary><div>Engenharia de Software Aplicada. O trabalho aplica métodos consolidados de verificação de software, como testes de regressão, testes diferenciais, análise estática e análise de mutação, à manutenção de regras de IDS, um domínio onde esses métodos ainda são pouco explorados.</div></details>
           <details><summary>Glossário</summary><div>
             <p><b>Agente de IA.</b> Programa que planeja e age com ferramentas para cumprir um objetivo.</p>
             <p><b>Determinístico.</b> Que dá sempre a mesma resposta para a mesma entrada.</p>
@@ -768,6 +783,7 @@ p, li, blockquote {
             <li id="r-rulegenie">RuleGenie, SIEM Detection Rule Set Optimization. arXiv 2505.06701, 2025. <a class="ext" href="https://arxiv.org/abs/2505.06701" target="_blank" rel="noopener">arxiv.org/abs/2505.06701</a></li>
             <li id="r-tools">RuleProof e SigmaMutant, ferramentas de código aberto para regras Sigma (repositórios no GitHub). <a class="ext" href="https://github.com/DKtech-dev/RuleProof" target="_blank" rel="noopener">github.com/DKtech-dev/RuleProof</a> e <a class="ext" href="https://github.com/sneerx/sigmamutant" target="_blank" rel="noopener">github.com/sneerx/sigmamutant</a></li>
             <li id="r-autograph">Kim e Karp. Autograph, Toward Automated, Distributed Worm Signature Detection. USENIX Security, 2004. <a class="ext" href="https://www.usenix.org/legacy/event/sec04/tech/kim.html" target="_blank" rel="noopener">www.usenix.org/legacy/event/sec04/tech/kim.html</a></li>
+            <li id="r-ahmed">Ahmed et al. Generative and Agentic Artificial Intelligence for Network Intrusion Detection, A Systematic Literature Review. International Journal of Information Security, 2026. <a class="ext" href="https://doi.org/10.1007/s10207-026-01361-8" target="_blank" rel="noopener">doi.org/10.1007/s10207-026-01361-8</a></li>
           </ol>
         </div>
       </section>
